@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "period_label",
+  "category",
+  "ratio_code",
+  "ratio_label",
+  "unit",
+  "value",
+  "higher_is_better"
+ ],
+ "fields": [
+  {
+   "fieldname": "period_label",
+   "fieldtype": "Data",
+   "label": "Period",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "ratio_code",
+   "fieldtype": "Data",
+   "label": "Code"
+  },
+  {
+   "fieldname": "ratio_label",
+   "fieldtype": "Data",
+   "label": "Ratio",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Float",
+   "label": "Value",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "higher_is_better",
+   "fieldtype": "Check",
+   "label": "Higher is Better"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Financial Health Ratio",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

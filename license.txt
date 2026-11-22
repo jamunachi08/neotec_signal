@@ -1,0 +1,5 @@
+Copyright (c) 2026 Neotec Integrated Solutions (Neotec AI). All rights reserved.
+
+This software is proprietary and licensed to customers under the terms of their
+Neotec subscription or license agreement. Redistribution, sublicensing or
+publication without written permission is prohibited.

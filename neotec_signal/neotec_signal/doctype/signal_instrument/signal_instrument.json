@@ -1,0 +1,313 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "instrument_code",
+  "instrument_name",
+  "instrument_type",
+  "cb1",
+  "currency",
+  "exchange",
+  "sector",
+  "cb2",
+  "benchmark",
+  "is_benchmark",
+  "last_price",
+  "last_price_date",
+  "liq_sb",
+  "avg_daily_volume",
+  "bid_ask_spread",
+  "liq_cb",
+  "daily_volatility",
+  "fi_sb",
+  "counterparty",
+  "profit_rate",
+  "day_count",
+  "fi_cb",
+  "start_date",
+  "maturity_date",
+  "payment_frequency",
+  "break_cost_pct",
+  "sh_sb",
+  "sharia_business_permissible",
+  "sharia_denominator",
+  "sharia_interest_debt",
+  "sharia_interest_cash",
+  "sh_cb",
+  "sharia_impermissible_income",
+  "sharia_total_income",
+  "sharia_status",
+  "sharia_screen_date",
+  "sharia_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "instrument_code",
+   "fieldtype": "Data",
+   "label": "Instrument Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Ticker (for example 2222.SR), ISIN or an internal deposit reference."
+  },
+  {
+   "fieldname": "instrument_name",
+   "fieldtype": "Data",
+   "label": "Instrument Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "instrument_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Equity\nSukuk\nFund\nMurabaha Deposit\nTime Deposit\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exchange",
+   "fieldtype": "Data",
+   "label": "Exchange / Bank"
+  },
+  {
+   "fieldname": "sector",
+   "fieldtype": "Data",
+   "label": "Sector",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "benchmark",
+   "fieldtype": "Link",
+   "label": "Benchmark",
+   "options": "Signal Instrument"
+  },
+  {
+   "fieldname": "is_benchmark",
+   "fieldtype": "Check",
+   "label": "Is a Benchmark Index"
+  },
+  {
+   "fieldname": "last_price",
+   "fieldtype": "Float",
+   "label": "Last Price",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_price_date",
+   "fieldtype": "Date",
+   "label": "Last Price Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "liq_sb",
+   "fieldtype": "Section Break",
+   "label": "Market Liquidity",
+   "depends_on": "eval:['Equity','Fund','Sukuk'].includes(doc.instrument_type)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "avg_daily_volume",
+   "fieldtype": "Float",
+   "label": "Average Daily Volume (units)"
+  },
+  {
+   "fieldname": "bid_ask_spread",
+   "fieldtype": "Float",
+   "label": "Typical Bid-Ask Spread",
+   "precision": "4"
+  },
+  {
+   "fieldname": "liq_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "daily_volatility",
+   "fieldtype": "Percent",
+   "label": "Daily Volatility",
+   "read_only": 1,
+   "description": "Updated from price history."
+  },
+  {
+   "fieldname": "fi_sb",
+   "fieldtype": "Section Break",
+   "label": "Placement / Sukuk Terms",
+   "depends_on": "eval:['Sukuk','Murabaha Deposit','Time Deposit'].includes(doc.instrument_type)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "counterparty",
+   "fieldtype": "Data",
+   "label": "Counterparty"
+  },
+  {
+   "fieldname": "profit_rate",
+   "fieldtype": "Percent",
+   "label": "Profit Rate (annual)"
+  },
+  {
+   "fieldname": "day_count",
+   "fieldtype": "Select",
+   "label": "Day Count",
+   "options": "ACT/360\nACT/365\n30/360",
+   "default": "ACT/360"
+  },
+  {
+   "fieldname": "fi_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity Date"
+  },
+  {
+   "fieldname": "payment_frequency",
+   "fieldtype": "Select",
+   "label": "Profit Payment",
+   "options": "At Maturity\nMonthly\nQuarterly\nSemi-Annual\nAnnual",
+   "default": "At Maturity"
+  },
+  {
+   "fieldname": "break_cost_pct",
+   "fieldtype": "Percent",
+   "label": "Early Break Cost (% of principal)"
+  },
+  {
+   "fieldname": "sh_sb",
+   "fieldtype": "Section Break",
+   "label": "Sharia Screening",
+   "depends_on": "eval:doc.instrument_type=='Equity'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sharia_business_permissible",
+   "fieldtype": "Check",
+   "label": "Core Business Permissible",
+   "default": "1"
+  },
+  {
+   "fieldname": "sharia_denominator",
+   "fieldtype": "Currency",
+   "label": "Denominator (market cap or total assets)"
+  },
+  {
+   "fieldname": "sharia_interest_debt",
+   "fieldtype": "Currency",
+   "label": "Interest-bearing Debt"
+  },
+  {
+   "fieldname": "sharia_interest_cash",
+   "fieldtype": "Currency",
+   "label": "Interest-bearing Cash and Securities"
+  },
+  {
+   "fieldname": "sh_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sharia_impermissible_income",
+   "fieldtype": "Currency",
+   "label": "Non-permissible Income"
+  },
+  {
+   "fieldname": "sharia_total_income",
+   "fieldtype": "Currency",
+   "label": "Total Income"
+  },
+  {
+   "fieldname": "sharia_status",
+   "fieldtype": "Select",
+   "label": "Screening Status",
+   "options": "Not screened\nCompliant\nNon-compliant",
+   "default": "Not screened",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sharia_screen_date",
+   "fieldtype": "Date",
+   "label": "Screened On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sharia_notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "description": "Screening aid only. The ruling belongs to the company's Sharia adviser."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Signal Instrument",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:instrument_code",
+ "naming_rule": "By fieldname",
+ "title_field": "instrument_name",
+ "search_fields": "instrument_name,instrument_type"
+}

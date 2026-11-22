@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "portfolio_name",
+  "company",
+  "currency",
+  "cb1",
+  "benchmark",
+  "mandate",
+  "lim_sb",
+  "max_single_weight",
+  "max_sector_weight",
+  "lim_cb",
+  "min_liquid_pct",
+  "tax_rate_on_gain",
+  "gl_sb",
+  "create_journal_entries",
+  "investment_account",
+  "bank_account",
+  "gl_cb",
+  "income_account",
+  "gain_loss_account",
+  "fees_account",
+  "snap_sb",
+  "market_value",
+  "cost_value",
+  "snap_cb",
+  "unrealised_gain",
+  "realised_gain",
+  "snap_cb2",
+  "income_total",
+  "last_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "portfolio_name",
+   "fieldtype": "Data",
+   "label": "Portfolio Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "benchmark",
+   "fieldtype": "Link",
+   "label": "Benchmark",
+   "options": "Signal Instrument"
+  },
+  {
+   "fieldname": "mandate",
+   "fieldtype": "Small Text",
+   "label": "Mandate / Investment Policy"
+  },
+  {
+   "fieldname": "lim_sb",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "fieldname": "max_single_weight",
+   "fieldtype": "Percent",
+   "label": "Max Weight per Instrument",
+   "default": "20"
+  },
+  {
+   "fieldname": "max_sector_weight",
+   "fieldtype": "Percent",
+   "label": "Max Weight per Sector",
+   "default": "40"
+  },
+  {
+   "fieldname": "lim_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_liquid_pct",
+   "fieldtype": "Percent",
+   "label": "Min Liquid Within 7 Days",
+   "default": "20"
+  },
+  {
+   "fieldname": "tax_rate_on_gain",
+   "fieldtype": "Percent",
+   "label": "Tax / Zakat on Realised Gain (for planning)",
+   "default": "0"
+  },
+  {
+   "fieldname": "gl_sb",
+   "fieldtype": "Section Break",
+   "label": "Accounting (draft journal entries)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "create_journal_entries",
+   "fieldtype": "Check",
+   "label": "Create Draft Journal Entries on Submit",
+   "default": "0"
+  },
+  {
+   "fieldname": "investment_account",
+   "fieldtype": "Link",
+   "label": "Investment Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank / Settlement Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "gl_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "income_account",
+   "fieldtype": "Link",
+   "label": "Investment Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "gain_loss_account",
+   "fieldtype": "Link",
+   "label": "Realised Gain / Loss Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "fees_account",
+   "fieldtype": "Link",
+   "label": "Fees Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "snap_sb",
+   "fieldtype": "Section Break",
+   "label": "Latest Snapshot"
+  },
+  {
+   "fieldname": "market_value",
+   "fieldtype": "Currency",
+   "label": "Market Value",
+   "options": "currency",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_value",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snap_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unrealised_gain",
+   "fieldtype": "Currency",
+   "label": "Unrealised Gain",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "realised_gain",
+   "fieldtype": "Currency",
+   "label": "Realised Gain (to date)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snap_cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "income_total",
+   "fieldtype": "Currency",
+   "label": "Income (to date)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_snapshot",
+   "fieldtype": "Link",
+   "label": "Last Snapshot",
+   "options": "Portfolio Snapshot",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Treasury Portfolio",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:portfolio_name",
+ "naming_rule": "By fieldname"
+}

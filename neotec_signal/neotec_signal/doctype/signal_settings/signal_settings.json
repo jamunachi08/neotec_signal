@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_company",
+  "currency_label",
+  "pulse_sb",
+  "pulse_granularity",
+  "pulse_window",
+  "pulse_min_obs",
+  "pulse_cb",
+  "pulse_warn",
+  "pulse_alert",
+  "pulse_notify_role",
+  "cash_sb",
+  "cash_weeks",
+  "cash_simulations",
+  "cash_cb",
+  "cash_buffer",
+  "delay_lookback_days",
+  "risk_sb",
+  "risk_free_rate",
+  "var_confidence",
+  "risk_cb",
+  "var_horizon_days",
+  "qr_sb",
+  "qr_check_on_save",
+  "qr_block_submit",
+  "ai_sb",
+  "ai_enabled",
+  "ai_base_url",
+  "ai_model",
+  "ai_cb",
+  "ai_api_key",
+  "ai_timeout",
+  "narrative_language"
+ ],
+ "fields": [
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "currency_label",
+   "fieldtype": "Data",
+   "label": "Display Currency Code",
+   "default": "SAR"
+  },
+  {
+   "fieldname": "pulse_sb",
+   "fieldtype": "Section Break",
+   "label": "Ledger Pulse"
+  },
+  {
+   "fieldname": "pulse_granularity",
+   "fieldtype": "Select",
+   "label": "Granularity",
+   "options": "Daily\nWeekly",
+   "default": "Daily"
+  },
+  {
+   "fieldname": "pulse_window",
+   "fieldtype": "Int",
+   "label": "History Window (periods)",
+   "default": "120"
+  },
+  {
+   "fieldname": "pulse_min_obs",
+   "fieldtype": "Int",
+   "label": "Minimum History (periods)",
+   "default": "30"
+  },
+  {
+   "fieldname": "pulse_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pulse_warn",
+   "fieldtype": "Float",
+   "label": "Elevated From (score)",
+   "default": "85"
+  },
+  {
+   "fieldname": "pulse_alert",
+   "fieldtype": "Float",
+   "label": "Turbulent From (score)",
+   "default": "95"
+  },
+  {
+   "fieldname": "pulse_notify_role",
+   "fieldtype": "Link",
+   "label": "Notify Role on Turbulent",
+   "options": "Role"
+  },
+  {
+   "fieldname": "cash_sb",
+   "fieldtype": "Section Break",
+   "label": "Cash Lab"
+  },
+  {
+   "fieldname": "cash_weeks",
+   "fieldtype": "Int",
+   "label": "Forecast Weeks",
+   "default": "13"
+  },
+  {
+   "fieldname": "cash_simulations",
+   "fieldtype": "Int",
+   "label": "Simulations",
+   "default": "2000"
+  },
+  {
+   "fieldname": "cash_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cash_buffer",
+   "fieldtype": "Currency",
+   "label": "Minimum Cash Buffer"
+  },
+  {
+   "fieldname": "delay_lookback_days",
+   "fieldtype": "Int",
+   "label": "Payment History Lookback (days)",
+   "default": "365"
+  },
+  {
+   "fieldname": "risk_sb",
+   "fieldtype": "Section Break",
+   "label": "Treasury Risk"
+  },
+  {
+   "fieldname": "risk_free_rate",
+   "fieldtype": "Percent",
+   "label": "Risk-free Rate (annual)",
+   "default": "5"
+  },
+  {
+   "fieldname": "var_confidence",
+   "fieldtype": "Percent",
+   "label": "VaR Confidence",
+   "default": "95"
+  },
+  {
+   "fieldname": "risk_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "var_horizon_days",
+   "fieldtype": "Int",
+   "label": "VaR Horizon (days)",
+   "default": "1"
+  },
+  {
+   "fieldname": "qr_sb",
+   "fieldtype": "Section Break",
+   "label": "Supplier e-Invoice QR"
+  },
+  {
+   "fieldname": "qr_check_on_save",
+   "fieldtype": "Check",
+   "label": "Check Supplier QR on Save",
+   "default": "1"
+  },
+  {
+   "fieldname": "qr_block_submit",
+   "fieldtype": "Check",
+   "label": "Block Submit on QR Mismatch",
+   "default": "0"
+  },
+  {
+   "fieldname": "ai_sb",
+   "fieldtype": "Section Break",
+   "label": "AI Narration (optional)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Narration",
+   "default": "0"
+  },
+  {
+   "fieldname": "ai_base_url",
+   "fieldtype": "Data",
+   "label": "OpenAI-compatible Base URL",
+   "description": "For example the Neotec AI on-premise gateway. Leave empty to use deterministic narratives only."
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "ai_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "ai_timeout",
+   "fieldtype": "Int",
+   "label": "Timeout (seconds)",
+   "default": "30"
+  },
+  {
+   "fieldname": "narrative_language",
+   "fieldtype": "Select",
+   "label": "Narrative Language",
+   "options": "en\nar\nboth",
+   "default": "both"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Signal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal User",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

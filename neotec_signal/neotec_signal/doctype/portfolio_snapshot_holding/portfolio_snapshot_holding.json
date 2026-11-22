@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "instrument",
+  "instrument_type",
+  "qty",
+  "avg_cost",
+  "price",
+  "market_value",
+  "cost",
+  "unrealised",
+  "weight",
+  "sector",
+  "sharia_status",
+  "days_to_maturity"
+ ],
+ "fields": [
+  {
+   "fieldname": "instrument",
+   "fieldtype": "Link",
+   "label": "Instrument",
+   "options": "Signal Instrument",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "instrument_type",
+   "fieldtype": "Data",
+   "label": "Type",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "avg_cost",
+   "fieldtype": "Float",
+   "label": "Avg Cost",
+   "precision": "4"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Float",
+   "label": "Price",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "market_value",
+   "fieldtype": "Currency",
+   "label": "Market Value",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost"
+  },
+  {
+   "fieldname": "unrealised",
+   "fieldtype": "Currency",
+   "label": "Unrealised",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Percent",
+   "label": "Weight",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "sector",
+   "fieldtype": "Data",
+   "label": "Sector"
+  },
+  {
+   "fieldname": "sharia_status",
+   "fieldtype": "Data",
+   "label": "Sharia",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "days_to_maturity",
+   "fieldtype": "Int",
+   "label": "Days to Maturity"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Portfolio Snapshot Holding",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

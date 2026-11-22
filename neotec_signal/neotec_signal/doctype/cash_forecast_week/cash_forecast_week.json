@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "week",
+  "week_start",
+  "p10",
+  "p50",
+  "p90",
+  "breach_prob",
+  "expected_in",
+  "expected_out"
+ ],
+ "fields": [
+  {
+   "fieldname": "week",
+   "fieldtype": "Int",
+   "label": "Week",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "week_start",
+   "fieldtype": "Date",
+   "label": "Week Start",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "p10",
+   "fieldtype": "Currency",
+   "label": "P10 (low)",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "p50",
+   "fieldtype": "Currency",
+   "label": "P50 (likely)",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "p90",
+   "fieldtype": "Currency",
+   "label": "P90 (high)",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "breach_prob",
+   "fieldtype": "Percent",
+   "label": "Buffer Breach %",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "expected_in",
+   "fieldtype": "Currency",
+   "label": "Expected In"
+  },
+  {
+   "fieldname": "expected_out",
+   "fieldtype": "Currency",
+   "label": "Expected Out"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Cash Forecast Week",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

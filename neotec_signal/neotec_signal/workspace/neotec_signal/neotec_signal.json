@@ -1,0 +1,241 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Neotec Signal</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Signal Cockpit\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Treasury Portfolio\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Treasury Transaction\", \"col\": 4}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pulse Score\", \"col\": 4}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Financial Health Run\", \"col\": 4}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cash Forecast Run\", \"col\": 4}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Signals\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Treasury\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance and Setup\", \"col\": 4}}]",
+ "creation": "2026-11-22 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "line-chart",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Neotec Signal",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signals",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pulse Score",
+   "link_count": 0,
+   "link_to": "Pulse Score",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Financial Health Run",
+   "link_count": 0,
+   "link_to": "Financial Health Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cash Forecast Run",
+   "link_count": 0,
+   "link_to": "Cash Forecast Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Recurring Cash Item",
+   "link_count": 0,
+   "link_to": "Recurring Cash Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Treasury",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Treasury Portfolio",
+   "link_count": 0,
+   "link_to": "Treasury Portfolio",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Treasury Transaction",
+   "link_count": 0,
+   "link_to": "Treasury Transaction",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signal Instrument",
+   "link_count": 0,
+   "link_to": "Signal Instrument",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signal Price",
+   "link_count": 0,
+   "link_to": "Signal Price",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Portfolio Snapshot",
+   "link_count": 0,
+   "link_to": "Portfolio Snapshot",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Liquidity Plan",
+   "link_count": 0,
+   "link_to": "Liquidity Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Governance and Setup",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signal Definition",
+   "link_count": 0,
+   "link_to": "Signal Definition",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signal Run",
+   "link_count": 0,
+   "link_to": "Signal Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Statement Line Map",
+   "link_count": 0,
+   "link_to": "Statement Line Map",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Signal Settings",
+   "link_count": 0,
+   "link_to": "Signal Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Neotec Signal",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Signal Manager"
+  },
+  {
+   "role": "Signal User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "label": "Signal Cockpit",
+   "link_to": "signal-cockpit",
+   "type": "Page",
+   "doc_view": "",
+   "color": "Blue"
+  },
+  {
+   "label": "Treasury Portfolio",
+   "link_to": "Treasury Portfolio",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Treasury Transaction",
+   "link_to": "Treasury Transaction",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Pulse Score",
+   "link_to": "Pulse Score",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Financial Health Run",
+   "link_to": "Financial Health Run",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Cash Forecast Run",
+   "link_to": "Cash Forecast Run",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ],
+ "title": "Neotec Signal"
+}

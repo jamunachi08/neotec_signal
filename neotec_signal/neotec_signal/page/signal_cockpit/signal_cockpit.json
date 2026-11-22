@@ -1,0 +1,29 @@
+{
+ "content": null,
+ "creation": "2026-11-22 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "",
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "signal-cockpit",
+ "owner": "Administrator",
+ "page_name": "signal-cockpit",
+ "roles": [
+  {
+   "role": "Signal Manager"
+  },
+  {
+   "role": "Signal User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Signal Cockpit"
+}

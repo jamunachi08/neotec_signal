@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "start_date",
+  "weeks",
+  "cb1",
+  "simulations",
+  "buffer",
+  "suppliers_on_time",
+  "cb2",
+  "status",
+  "opening_balance",
+  "res_sb",
+  "overall_breach_prob",
+  "worst_week",
+  "cb3",
+  "worst_p10",
+  "open_receivables",
+  "open_payables",
+  "nar_sb",
+  "narrative",
+  "narrative_ar",
+  "w_sb",
+  "forecast_weeks",
+  "c_sb",
+  "collections",
+  "error"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "weeks",
+   "fieldtype": "Int",
+   "label": "Weeks",
+   "default": "13"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "simulations",
+   "fieldtype": "Int",
+   "label": "Simulations",
+   "default": "2000"
+  },
+  {
+   "fieldname": "buffer",
+   "fieldtype": "Currency",
+   "label": "Minimum Cash Buffer"
+  },
+  {
+   "fieldname": "suppliers_on_time",
+   "fieldtype": "Check",
+   "label": "Assume Suppliers Paid on Due Date",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nCompleted\nFailed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "opening_balance",
+   "fieldtype": "Currency",
+   "label": "Opening Cash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "res_sb",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "overall_breach_prob",
+   "fieldtype": "Percent",
+   "label": "Probability of Breaching Buffer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "worst_week",
+   "fieldtype": "Int",
+   "label": "Weakest Week",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "worst_p10",
+   "fieldtype": "Currency",
+   "label": "Weakest Week Low (P10)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_receivables",
+   "fieldtype": "Currency",
+   "label": "Open Receivables",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_payables",
+   "fieldtype": "Currency",
+   "label": "Open Payables",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nar_sb",
+   "fieldtype": "Section Break",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "narrative",
+   "fieldtype": "Small Text",
+   "label": "Narrative (English)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "narrative_ar",
+   "fieldtype": "Small Text",
+   "label": "Narrative (Arabic)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "w_sb",
+   "fieldtype": "Section Break",
+   "label": "Weekly Forecast"
+  },
+  {
+   "fieldname": "forecast_weeks",
+   "fieldtype": "Table",
+   "label": "Weeks",
+   "options": "Cash Forecast Week",
+   "read_only": 1
+  },
+  {
+   "fieldname": "c_sb",
+   "fieldtype": "Section Break",
+   "label": "Collection Priority"
+  },
+  {
+   "fieldname": "collections",
+   "fieldtype": "Table",
+   "label": "Chase First",
+   "options": "Cash Collection Priority",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Cash Forecast Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:CASH-{company}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "company"
+}

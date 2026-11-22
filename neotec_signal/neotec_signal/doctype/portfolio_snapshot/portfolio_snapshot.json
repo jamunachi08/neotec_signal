@@ -1,0 +1,347 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "portfolio",
+  "as_of",
+  "currency",
+  "val_sb",
+  "market_value",
+  "cost_value",
+  "unrealised_gain",
+  "cb1",
+  "realised_gain",
+  "income_total",
+  "liquid_7d_pct",
+  "perf_sb",
+  "return_ytd",
+  "return_1y",
+  "benchmark_return_1y",
+  "cb2",
+  "volatility",
+  "sharpe",
+  "sortino",
+  "cb3",
+  "max_drawdown",
+  "beta",
+  "alpha",
+  "risk_sb",
+  "var_amount",
+  "cvar_amount",
+  "var_basis",
+  "cb4",
+  "concentration_hhi",
+  "weighted_profit_rate",
+  "breaches",
+  "nar_sb",
+  "narrative",
+  "narrative_ar",
+  "h_sb",
+  "holdings",
+  "l_sb",
+  "ladder",
+  "ts_sb",
+  "series_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "portfolio",
+   "fieldtype": "Link",
+   "label": "Portfolio",
+   "options": "Treasury Portfolio",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "as_of",
+   "fieldtype": "Date",
+   "label": "As Of",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "val_sb",
+   "fieldtype": "Section Break",
+   "label": "Value"
+  },
+  {
+   "fieldname": "market_value",
+   "fieldtype": "Currency",
+   "label": "Market Value",
+   "options": "currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cost_value",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unrealised_gain",
+   "fieldtype": "Currency",
+   "label": "Unrealised Gain",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "realised_gain",
+   "fieldtype": "Currency",
+   "label": "Realised Gain",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "income_total",
+   "fieldtype": "Currency",
+   "label": "Income",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "liquid_7d_pct",
+   "fieldtype": "Percent",
+   "label": "Liquid Within 7 Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "perf_sb",
+   "fieldtype": "Section Break",
+   "label": "Performance (time-weighted)"
+  },
+  {
+   "fieldname": "return_ytd",
+   "fieldtype": "Percent",
+   "label": "Return YTD",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "return_1y",
+   "fieldtype": "Percent",
+   "label": "Return 1Y",
+   "read_only": 1
+  },
+  {
+   "fieldname": "benchmark_return_1y",
+   "fieldtype": "Percent",
+   "label": "Benchmark Return 1Y",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "volatility",
+   "fieldtype": "Percent",
+   "label": "Volatility (annual)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sharpe",
+   "fieldtype": "Float",
+   "label": "Sharpe Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sortino",
+   "fieldtype": "Float",
+   "label": "Sortino Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_drawdown",
+   "fieldtype": "Percent",
+   "label": "Max Drawdown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "beta",
+   "fieldtype": "Float",
+   "label": "Beta",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alpha",
+   "fieldtype": "Percent",
+   "label": "Alpha (annual)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_sb",
+   "fieldtype": "Section Break",
+   "label": "Risk"
+  },
+  {
+   "fieldname": "var_amount",
+   "fieldtype": "Currency",
+   "label": "Value at Risk",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cvar_amount",
+   "fieldtype": "Currency",
+   "label": "Expected Shortfall (CVaR)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "var_basis",
+   "fieldtype": "Data",
+   "label": "VaR Basis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "concentration_hhi",
+   "fieldtype": "Float",
+   "label": "Concentration (HHI)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weighted_profit_rate",
+   "fieldtype": "Percent",
+   "label": "Weighted Placement Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "breaches",
+   "fieldtype": "Small Text",
+   "label": "Limit Breaches",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nar_sb",
+   "fieldtype": "Section Break",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "narrative",
+   "fieldtype": "Small Text",
+   "label": "Narrative (English)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "narrative_ar",
+   "fieldtype": "Small Text",
+   "label": "Narrative (Arabic)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "h_sb",
+   "fieldtype": "Section Break",
+   "label": "Holdings"
+  },
+  {
+   "fieldname": "holdings",
+   "fieldtype": "Table",
+   "label": "Holdings",
+   "options": "Portfolio Snapshot Holding",
+   "read_only": 1
+  },
+  {
+   "fieldname": "l_sb",
+   "fieldtype": "Section Break",
+   "label": "Maturity Ladder"
+  },
+  {
+   "fieldname": "ladder",
+   "fieldtype": "Table",
+   "label": "Ladder",
+   "options": "Portfolio Maturity Bucket",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ts_sb",
+   "fieldtype": "Section Break",
+   "label": "Series",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "series_json",
+   "fieldtype": "Code",
+   "label": "Value Series",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Portfolio Snapshot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Signal User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:SNAP-{portfolio}-{as_of}",
+ "naming_rule": "Expression",
+ "title_field": "portfolio"
+}

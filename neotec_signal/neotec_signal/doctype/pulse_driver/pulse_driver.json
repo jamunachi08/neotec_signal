@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "line_code",
+  "share",
+  "direction",
+  "movement",
+  "typical"
+ ],
+ "fields": [
+  {
+   "fieldname": "line_code",
+   "fieldtype": "Data",
+   "label": "Statement Line",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "share",
+   "fieldtype": "Percent",
+   "label": "Share of Signal",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Data",
+   "label": "Direction",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "movement",
+   "fieldtype": "Currency",
+   "label": "Movement",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "typical",
+   "fieldtype": "Currency",
+   "label": "Typical",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Pulse Driver",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}
