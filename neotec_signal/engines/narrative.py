@@ -107,3 +107,25 @@ def cash_text(result, buffer, currency="SAR", lang="en"):
 	return (f"The weakest week is week {worst.get('week')}, where there is a 10% chance the balance is at or below "
 		f"{fmt_money(worst.get('p10'), currency)}. Probability of breaching the {fmt_money(buffer, currency)} buffer "
 		f"within the horizon: {prob * 100:.0f}%.")
+
+
+def distress_eva_text(consensus, ev, lang="en"):
+	n, m = consensus.get("signals", 0), consensus.get("models", 0)
+	parts = []
+	if lang == "ar":
+		parts.append(f"{n} من أصل {m} من نماذج التعثر المحاسبية تشير إلى خطر.")
+		if ev.get("eva") is not None:
+			sign = "تضيف" if ev["eva"] >= 0 else "تستهلك"
+			parts.append(f"العائد على رأس المال المستثمر {ev['roic'] * 100:.1f}% مقابل تكلفة رأس المال {ev['wacc'] * 100:.1f}%، "
+				f"أي أن الشركة {sign} قيمة اقتصادية بمقدار {abs(ev['eva']):,.0f}.")
+			if ev.get("low_capital_base"):
+				parts.append("تنبيه: معظم رأس المال محتفظ به نقداً، لذا فإن العائد على رأس المال المستثمر غير معبّر.")
+		return " ".join(parts)
+	parts.append(f"{n} of {m} accounting distress models signal distress.")
+	if ev.get("eva") is not None:
+		verb = "creates" if ev["eva"] >= 0 else "destroys"
+		parts.append(f"Return on invested capital is {ev['roic'] * 100:.1f}% against a {ev['wacc'] * 100:.1f}% cost of capital, "
+			f"so the business {verb} {abs(ev['eva']):,.0f} of economic value.")
+		if ev.get("low_capital_base"):
+			parts.append("Caution: most capital is held as cash, so invested capital is small and ROIC is not meaningful.")
+	return " ".join(parts)

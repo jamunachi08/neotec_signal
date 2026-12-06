@@ -51,7 +51,8 @@ def _settings_defaults():
 	defaults = {"pulse_granularity": "Daily", "pulse_window": 120, "pulse_min_obs": 30, "pulse_warn": 85,
 		"pulse_alert": 95, "cash_weeks": 13, "cash_simulations": 2000, "delay_lookback_days": 365,
 		"risk_free_rate": 5, "var_confidence": 95, "var_horizon_days": 1, "ai_timeout": 30,
-		"narrative_language": "both", "qr_check_on_save": 1, "currency_label": "SAR"}
+		"narrative_language": "both", "qr_check_on_save": 1, "currency_label": "SAR",
+		"wacc_rate": 10, "mcp_max_chars": 40000}
 	changed = False
 	for key, value in defaults.items():
 		if not settings.get(key):

@@ -213,3 +213,111 @@ def limit_breaches(weight_map: dict, max_single: float, groups: dict | None = No
 			if w > max_group:
 				out.append({"kind": "group", "key": g, "weight": w, "limit": max_group})
 	return out
+
+
+# ---------------------------------------------------------------- money-weighted return
+def xirr(cash_flows, guess: float = 0.1):
+	"""Annual internal rate of return of dated cash flows (money-weighted return).
+
+	cash_flows: list of (date, amount) from the investor's side: money put in is
+	negative, money taken out (sales, income, and the closing value) is positive.
+	Uses ACT/365 year fractions; Newton's method with a bisection fallback.
+	Returns None when the flows do not change sign."""
+	from datetime import date as _date
+
+	flows = []
+	for d, a in cash_flows:
+		d = d if isinstance(d, _date) else _date.fromisoformat(str(d)[:10])
+		if a:
+			flows.append((d, float(a)))
+	if not flows or not (any(a < 0 for _, a in flows) and any(a > 0 for _, a in flows)):
+		return None
+	t0 = min(d for d, _ in flows)
+	ts = [((d - t0).days / 365.0, a) for d, a in flows]
+
+	def npv(r):
+		return sum(a / (1 + r) ** t for t, a in ts)
+
+	def dnpv(r):
+		return sum(-t * a / (1 + r) ** (t + 1) for t, a in ts)
+
+	r = guess
+	for _ in range(50):
+		try:
+			f, df = npv(r), dnpv(r)
+		except (OverflowError, ZeroDivisionError):
+			break
+		if df == 0:
+			break
+		nr = r - f / df
+		if nr <= -0.9999:
+			break
+		if abs(nr - r) < 1e-10:
+			return nr
+		r = nr
+	lo, hi = -0.9999, 10.0
+	try:
+		flo, fhi = npv(lo), npv(hi)
+	except OverflowError:
+		return None
+	if flo * fhi > 0:
+		return None
+	for _ in range(200):
+		mid = (lo + hi) / 2
+		fm = npv(mid)
+		if abs(fm) < 1e-9:
+			return mid
+		if flo * fm < 0:
+			hi, fhi = mid, fm
+		else:
+			lo, flo = mid, fm
+	return (lo + hi) / 2
+
+
+# ---------------------------------------------------------------- drawdown statistics
+def drawdown_statistics(values, dates=None, periods_per_year=TRADING_DAYS):
+	"""Depth, timing and pain of drawdowns on a value series.
+
+	Returns max_drawdown, peak/trough/recovery index (and date when dates given),
+	days_to_trough and days_to_recover (calendar days when dates are ISO strings,
+	otherwise periods), current_drawdown, ulcer_index (root-mean-square drawdown)
+	and calmar (annualised return / max drawdown)."""
+	vals = [float(v) for v in values]
+	if len(vals) < 2:
+		return {}
+	peak = vals[0]
+	dds = []
+	for v in vals:
+		peak = max(peak, v)
+		dds.append((peak - v) / peak if peak else 0.0)
+	mdd, p_idx, t_idx = max_drawdown(vals)
+	rec_idx = None
+	if mdd > 0:
+		target = vals[p_idx]
+		rec_idx = next((i for i in range(t_idx + 1, len(vals)) if vals[i] >= target), None)
+
+	def span(a, b):
+		if a is None or b is None:
+			return None
+		if dates:
+			from datetime import date as _date
+			da = _date.fromisoformat(str(dates[a])[:10])
+			db = _date.fromisoformat(str(dates[b])[:10])
+			return (db - da).days
+		return b - a
+
+	rets = simple_returns(vals)
+	ann = annualised_return(rets, periods_per_year)
+	out = {
+		"max_drawdown": mdd, "peak_index": p_idx, "trough_index": t_idx, "recovery_index": rec_idx,
+		"days_to_trough": span(p_idx, t_idx) if mdd > 0 else 0,
+		"days_to_recover": span(t_idx, rec_idx),
+		"recovered": rec_idx is not None or mdd == 0,
+		"current_drawdown": dds[-1],
+		"ulcer_index": math.sqrt(sum(d * d for d in dds) / len(dds)),
+		"calmar": ann / mdd if mdd > 0 else None,
+	}
+	if dates:
+		out.update({"peak_date": str(dates[p_idx]), "trough_date": str(dates[t_idx]),
+			"recovery_date": str(dates[rec_idx]) if rec_idx is not None else None})
+	return out

@@ -21,7 +21,17 @@
   "beneish_flag",
   "cb3",
   "dupont_roe",
+  "springate_score",
+  "zmijewski_probability",
+  "grover_score",
+  "distress_signals",
   "cfo_estimated",
+  "eva_sb",
+  "wacc_used",
+  "roic_value",
+  "eva_cb",
+  "eva_spread",
+  "eva_amount",
   "nar_sb",
   "narrative",
   "narrative_ar",
@@ -135,11 +145,71 @@
    "read_only": 1
   },
   {
+   "fieldname": "springate_score",
+   "fieldtype": "Float",
+   "label": "Springate S-score",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zmijewski_probability",
+   "fieldtype": "Percent",
+   "label": "Zmijewski Distress Probability",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grover_score",
+   "fieldtype": "Float",
+   "label": "Grover G-score",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distress_signals",
+   "fieldtype": "Data",
+   "label": "Distress Models Signalling",
+   "read_only": 1
+  },
+  {
    "fieldname": "cfo_estimated",
    "fieldtype": "Check",
    "label": "Operating Cash Flow Estimated",
    "read_only": 1,
    "description": "Estimated with the indirect method from balance sheet changes."
+  },
+  {
+   "fieldname": "eva_sb",
+   "fieldtype": "Section Break",
+   "label": "Economic Value Added (latest period)"
+  },
+  {
+   "fieldname": "wacc_used",
+   "fieldtype": "Percent",
+   "label": "WACC Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "roic_value",
+   "fieldtype": "Percent",
+   "label": "Return on Invested Capital",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eva_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eva_spread",
+   "fieldtype": "Percent",
+   "label": "EVA Spread (ROIC - WACC)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eva_amount",
+   "fieldtype": "Currency",
+   "label": "Economic Value Added",
+   "read_only": 1,
+   "bold": 1
   },
   {
    "fieldname": "nar_sb",

@@ -26,9 +26,15 @@
   "var_confidence",
   "risk_cb",
   "var_horizon_days",
+  "wacc_rate",
   "qr_sb",
   "qr_check_on_save",
   "qr_block_submit",
+  "mcp_sb",
+  "mcp_enabled",
+  "mcp_max_chars",
+  "mcp_cb",
+  "mcp_allow_actions",
   "ai_sb",
   "ai_enabled",
   "ai_base_url",
@@ -157,6 +163,13 @@
    "default": "1"
   },
   {
+   "fieldname": "wacc_rate",
+   "fieldtype": "Percent",
+   "label": "Cost of Capital (WACC)",
+   "default": "10",
+   "description": "Used for economic value added in the Financial Health Lab."
+  },
+  {
    "fieldname": "qr_sb",
    "fieldtype": "Section Break",
    "label": "Supplier e-Invoice QR"
@@ -172,6 +185,36 @@
    "fieldtype": "Check",
    "label": "Block Submit on QR Mismatch",
    "default": "0"
+  },
+  {
+   "fieldname": "mcp_sb",
+   "fieldtype": "Section Break",
+   "label": "MCP Server",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "mcp_enabled",
+   "fieldtype": "Check",
+   "label": "Enable MCP Endpoint",
+   "default": "0",
+   "description": "Lets AI clients call Neotec Signal tools at /api/method/neotec_signal.mcp_server.mcp with a Frappe API key. Every call runs as that user, with their roles."
+  },
+  {
+   "fieldname": "mcp_max_chars",
+   "fieldtype": "Int",
+   "label": "Max Answer Size (characters)",
+   "default": "40000"
+  },
+  {
+   "fieldname": "mcp_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mcp_allow_actions",
+   "fieldtype": "Check",
+   "label": "Allow Tools That Create Records",
+   "default": "0",
+   "description": "Liquidity plans and new health or cash runs. Off = read-only tools only."
   },
   {
    "fieldname": "ai_sb",

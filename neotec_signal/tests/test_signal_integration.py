@@ -177,6 +177,12 @@ class TestSignalIntegration(FrappeTestCase):
 		self.assertGreater(len(doc.ratios), 30)
 		self.assertTrue(doc.narrative and doc.narrative_ar)
 		self.assertTrue(frappe.db.exists("Signal Run", {"signal": "FIN_HEALTH", "status": "Success"}))
+		# 0.2.0: extra distress models and economic value added
+		self.assertIsNotNone(doc.springate_score)
+		self.assertTrue(0 <= doc.zmijewski_probability <= 100)
+		self.assertRegex(doc.distress_signals, r"^\d of 4$")
+		self.assertTrue(doc.wacc_used and doc.eva_amount)
+		self.assertIn("economic value", doc.narrative)
 		q = frappe.get_doc({"doctype": "Financial Health Run", "company": COMPANY, "period_type": "Quarter",
 			"periods": 4, "to_date": today()}).insert()
 		self.assertEqual(q.status, "Completed", q.error)
@@ -212,6 +218,19 @@ class TestSignalIntegration(FrappeTestCase):
 		self.assertGreater(min(daily), -0.25, "a single-day drop over 25% means a valuation gap")
 		sukuk = next(h for h in snap.holdings if h.instrument == "SAMPLE-SUKUK-2029")
 		self.assertGreater(sukuk.market_value, 2_000_000)
+		# 0.2.0: money-weighted return, drawdown statistics, profit-rate sensitivity
+		self.assertTrue(-50 < snap.money_weighted_return < 100)
+		self.assertGreater(snap.fi_value, 2_000_000)
+		for code in ("SAMPLE-MURABAHA-30", "SAMPLE-MURABAHA-90"):
+			mat = frappe.db.get_value("Signal Instrument", code, "maturity_date")
+			if getdate(mat) < getdate(today()):
+				self.assertIn(f"{code} matured", snap.breaches or "")
+		self.assertGreater(snap.fi_modified_duration, 0)
+		self.assertGreater(snap.fi_dv01, 0)
+		shocks = {r.shift_bp: r.value_change for r in snap.rate_shocks}
+		self.assertLess(shocks[100], 0)
+		self.assertGreater(shocks[-100], 0)
+		self.assertIsNotNone(snap.ulcer_index)
 		# oversell is refused
 		bad = frappe.get_doc({"doctype": "Treasury Transaction", "portfolio": "SAMPLE Treasury", "transaction_type": "Sell",
 			"instrument": "SAMPLE-CEMENT", "transaction_date": today(), "qty": 999_999, "price": 40}).insert()
@@ -267,3 +286,68 @@ class TestSignalIntegration(FrappeTestCase):
 		self.assertTrue(data["portfolios"])
 		registry.sweep()
 		self.assertEqual(frappe.db.get_value("Signal Definition", "LEDGER_PULSE", "status"), "Active")
+
+	def test_09_mcp(self):
+		from neotec_signal import mcp_server as m
+		frappe.db.set_single_value("Signal Settings", {"mcp_enabled": 1, "mcp_allow_actions": 0})
+		frappe.clear_document_cache("Signal Settings", "Signal Settings")
+		init = m.handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+			"params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}})
+		self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
+		self.assertIsNone(m.handle_rpc({"jsonrpc": "2.0", "method": "notifications/initialized"}))
+		tools = m.handle_rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
+		self.assertEqual(len(tools), 10)
+		# every indicator of every tool answers (action ones refuse cleanly while disabled)
+		for name, spec in m.TOOLS.items():
+			for ind in spec["indicators"]:
+				args = {"indicator": ind, "company": COMPANY, "target_amount": 1_000_000, "purchase_invoice":
+					frappe.db.get_value("Purchase Invoice", {"company": COMPANY}, "name")}
+				res = m.handle_rpc({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": name, "arguments": args}})
+				self.assertIn("result", res, f"{name}.{ind}")
+				result = res["result"]
+				if (name, ind) == ("liquidity_plan", "plan_cash_raise"):
+					self.assertTrue(result["isError"])
+					self.assertIn("disabled", result["content"][0]["text"])
+				else:
+					self.assertFalse(result["isError"], f"{name}.{ind}: {result['content'][0]['text']}")
+					self.assertIn("columns", result["structuredContent"])
+		# several indicators in one call
+		multi = m.call_tool_payload("treasury", {"indicator": ["get_performance", "get_rate_sensitivity"], "company": COMPANY})
+		self.assertEqual(set(multi), {"get_performance", "get_rate_sensitivity"})
+		perf = dict(multi["get_performance"]["rows"])
+		self.assertIsNotNone(perf["money_weighted_return_annual"])
+		# fuzzy search finds the right indicator from abbreviations and typos
+		for query, expected in (("dso", "get_ratios"), ("altmann z score", "get_scores"), ("duraton dv01", "get_rate_sensitivity"),
+				("value at risk", "get_risk"), ("days sales outstanding", "get_ratios"), ("interest coverage", "get_ratios"), ("who to chase", "get_collection_priority"), ("xirr", "get_performance")):
+			rows = m.search_metrics(query)["rows"]
+			self.assertTrue(rows and rows[0][1] == expected, f"{query} -> {rows[:2]}")
+		# limit keeps the tail
+		self.assertEqual(len(m.call_tool_payload("financial_health", {"indicator": "get_ratios", "company": COMPANY, "limit": -3})["rows"]), 3)
+		# unknown indicator suggests the closest one
+		bad = m.handle_rpc({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "treasury", "arguments": {"indicator": "get_risks"}}})
+		self.assertTrue(bad["result"]["isError"])
+		self.assertIn("get_risk", bad["result"]["content"][0]["text"])
+		self.assertEqual(m.handle_rpc({"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "nope"}})["error"]["code"], -32602)
+		self.assertEqual(m.handle_rpc({"jsonrpc": "2.0", "id": 6, "method": "nope"})["error"]["code"], -32601)
+		# prompts
+		plist = m.handle_rpc({"jsonrpc": "2.0", "id": 7, "method": "prompts/list"})["result"]["prompts"]
+		self.assertEqual({p["name"] for p in plist}, {"month_end_review", "treasury_review", "liquidity_stress", "board_pack"})
+		pg = m.handle_rpc({"jsonrpc": "2.0", "id": 8, "method": "prompts/get", "params": {"name": "liquidity_stress", "arguments": {"amount": "2000000"}}})
+		self.assertIn("2000000", pg["result"]["messages"][0]["content"]["text"])
+		self.assertIn("error", m.handle_rpc({"jsonrpc": "2.0", "id": 9, "method": "prompts/get", "params": {"name": "liquidity_stress"}}))
+		# actions allowed -> a plan is created
+		frappe.db.set_single_value("Signal Settings", "mcp_allow_actions", 1)
+		frappe.clear_document_cache("Signal Settings", "Signal Settings")
+		plan = m.call_tool_payload("liquidity_plan", {"indicator": "plan_cash_raise", "company": COMPANY, "target_amount": 1_500_000, "horizon_days": 5})
+		self.assertTrue(plan["rows"])
+		# a user without Signal roles is refused
+		if not frappe.db.exists("User", "nosignal@example.com"):
+			frappe.get_doc({"doctype": "User", "email": "nosignal@example.com", "first_name": "No", "send_welcome_email": 0}).insert()
+		frappe.set_user("nosignal@example.com")
+		try:
+			denied = m.handle_rpc({"jsonrpc": "2.0", "id": 10, "method": "tools/call",
+				"params": {"name": "treasury", "arguments": {"indicator": "get_holdings", "company": COMPANY}}})
+			self.assertTrue(denied["result"]["isError"])
+		finally:
+			frappe.set_user("Administrator")
+		frappe.db.set_single_value("Signal Settings", {"mcp_allow_actions": 0})

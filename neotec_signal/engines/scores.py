@@ -134,3 +134,77 @@ def health_grade(altman: dict, pio: dict, ben: dict) -> str:
 	if ben.get("flag") is False:
 		points += 1
 	return "ABCDE"[max(0, min(4, 5 - points))]
+
+
+# ---------------------------------------------------------------- more accounting-only distress models
+def springate(s: dict) -> dict:
+	"""Springate S-score (1978): S < 0.862 signals likely failure."""
+	ta, cl = _f(s, "total_assets"), _f(s, "current_liabilities")
+	if ta <= 0:
+		return {"score": None, "distress": None}
+	x1 = _f(s, "working_capital") / ta
+	x2 = _f(s, "ebit") / ta
+	x3 = _f(s, "ebt") / cl if cl > 0 else 0.0
+	x4 = _f(s, "revenue") / ta
+	score = 1.03 * x1 + 3.07 * x2 + 0.66 * x3 + 0.4 * x4
+	return {"score": score, "distress": score < 0.862, "threshold": 0.862}
+
+
+def zmijewski(s: dict) -> dict:
+	"""Zmijewski (1984) probit: probability of distress = Phi(X); above 0.5 signals distress."""
+	from statistics import NormalDist
+	ta, cl = _f(s, "total_assets"), _f(s, "current_liabilities")
+	if ta <= 0:
+		return {"score": None, "probability": None, "distress": None}
+	cr = _f(s, "current_assets") / cl if cl > 0 else 0.0
+	x = -4.336 - 4.513 * _f(s, "net_income") / ta + 5.679 * _f(s, "total_liabilities") / ta - 0.004 * cr
+	prob = NormalDist().cdf(x)
+	return {"score": x, "probability": prob, "distress": prob > 0.5, "threshold": 0.5}
+
+
+def grover(s: dict) -> dict:
+	"""Grover G-score (2001): <= -0.02 distress, >= 0.01 healthy, between = caution."""
+	ta = _f(s, "total_assets")
+	if ta <= 0:
+		return {"score": None, "distress": None}
+	roa = _f(s, "net_income") / ta
+	g = 1.65 * _f(s, "working_capital") / ta + 3.404 * _f(s, "ebit") / ta - 0.016 * roa + 0.057
+	zone = "distress" if g <= -0.02 else ("healthy" if g >= 0.01 else "caution")
+	return {"score": g, "distress": g <= -0.02, "zone": zone}
+
+
+def distress_consensus(altman: dict, spring: dict, zmij: dict, grov: dict) -> dict:
+	"""How many of the four accounting distress models signal distress."""
+	votes = {
+		"altman": altman.get("zone") == "distress" if altman.get("score") is not None else None,
+		"springate": spring.get("distress"),
+		"zmijewski": zmij.get("distress"),
+		"grover": grov.get("distress"),
+	}
+	counted = [v for v in votes.values() if v is not None]
+	return {"votes": votes, "signals": sum(1 for v in counted if v), "models": len(counted)}
+
+
+# ---------------------------------------------------------------- economic value added
+def eva(cur: dict, prev: dict | None, wacc: float) -> dict:
+	"""Economic value added = NOPAT - WACC x invested capital.
+
+	NOPAT = EBIT x (1 - effective tax/Zakat rate on profit before tax).
+	Invested capital = debt + equity - cash, averaged with the prior period when
+	available. `wacc` is a decimal (0.10 = 10%)."""
+	ebt = _f(cur, "ebt")
+	tax_rate = (_f(cur, "tax_expense") / ebt) if ebt > 0 else 0.0
+	tax_rate = min(max(tax_rate, 0.0), 1.0)
+	nopat = _f(cur, "ebit") * (1 - tax_rate)
+
+	def ic(s):
+		return _f(s, "total_debt") + _f(s, "equity") - _f(s, "cash")
+	invested = (ic(cur) + ic(prev)) / 2 if prev else ic(cur)
+	if invested <= 0 or wacc is None:
+		return {"nopat": nopat, "invested_capital": invested, "roic": None, "wacc": wacc, "spread": None, "eva": None,
+			"low_capital_base": invested <= 0}
+	roic = nopat / invested
+	# when most capital sits in cash, invested capital is tiny and ROIC explodes: flag it
+	low_base = invested < 0.10 * _f(cur, "total_assets")
+	return {"nopat": nopat, "invested_capital": invested, "roic": roic, "wacc": wacc,
+		"spread": roic - wacc, "eva": nopat - wacc * invested, "low_capital_base": low_base}

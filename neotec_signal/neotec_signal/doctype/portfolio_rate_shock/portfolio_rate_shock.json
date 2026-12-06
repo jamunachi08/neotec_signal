@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shift_bp",
+  "value_change",
+  "value_change_pct"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_bp",
+   "fieldtype": "Int",
+   "label": "Shift (bp)",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "value_change",
+   "fieldtype": "Currency",
+   "label": "Value Change",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "value_change_pct",
+   "fieldtype": "Percent",
+   "label": "Change %",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Neotec Signal",
+ "name": "Portfolio Rate Shock",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

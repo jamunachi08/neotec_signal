@@ -47,6 +47,7 @@ def get_cockpit(company: str | None = None) -> dict:
 
 	h = frappe.db.get_value("Financial Health Run", {"company": company, "status": "Completed"},
 		["name", "grade", "altman_z", "altman_zone", "piotroski_score", "beneish_score", "beneish_flag",
+			"distress_signals", "eva_amount", "eva_spread", "roic_value", "wacc_used",
 			"narrative", "narrative_ar", "creation"], as_dict=True, order_by="creation desc")
 	if h:
 		ratios = frappe.get_all("Financial Health Ratio", filters={"parent": h.name},
@@ -72,7 +73,8 @@ def get_cockpit(company: str | None = None) -> dict:
 		if pf.last_snapshot:
 			snap = frappe.db.get_value("Portfolio Snapshot", pf.last_snapshot,
 				["as_of", "return_ytd", "volatility", "sharpe", "max_drawdown", "var_amount", "breaches",
-					"liquid_7d_pct", "narrative", "narrative_ar", "series_json"], as_dict=True)
+					"liquid_7d_pct", "money_weighted_return", "current_drawdown", "fi_modified_duration", "fi_dv01",
+					"narrative", "narrative_ar", "series_json"], as_dict=True)
 			if snap:
 				snap["allocation"] = frappe.get_all("Portfolio Snapshot Holding", filters={"parent": pf.last_snapshot},
 					fields=["instrument", "instrument_type", "market_value", "weight"], order_by="idx asc")

@@ -28,6 +28,16 @@
   "max_drawdown",
   "beta",
   "alpha",
+  "money_weighted_return",
+  "dd_sb",
+  "current_drawdown",
+  "ulcer_index",
+  "dd_cb",
+  "drawdown_days_to_trough",
+  "drawdown_days_to_recover",
+  "dd_cb2",
+  "drawdown_recovered",
+  "calmar",
   "risk_sb",
   "var_amount",
   "cvar_amount",
@@ -36,6 +46,13 @@
   "concentration_hhi",
   "weighted_profit_rate",
   "breaches",
+  "ir_sb",
+  "fi_value",
+  "fi_modified_duration",
+  "ir_cb",
+  "fi_dv01",
+  "fi_convexity",
+  "rate_shocks",
   "nar_sb",
   "narrative",
   "narrative_ar",
@@ -194,6 +211,63 @@
    "read_only": 1
   },
   {
+   "fieldname": "money_weighted_return",
+   "fieldtype": "Percent",
+   "label": "Money-weighted Return (annual, since inception)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dd_sb",
+   "fieldtype": "Section Break",
+   "label": "Drawdowns (last year)"
+  },
+  {
+   "fieldname": "current_drawdown",
+   "fieldtype": "Percent",
+   "label": "Current Drawdown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ulcer_index",
+   "fieldtype": "Float",
+   "label": "Ulcer Index",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dd_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "drawdown_days_to_trough",
+   "fieldtype": "Int",
+   "label": "Max Drawdown: Days Peak to Trough",
+   "read_only": 1
+  },
+  {
+   "fieldname": "drawdown_days_to_recover",
+   "fieldtype": "Int",
+   "label": "Max Drawdown: Days to Recover",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dd_cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "drawdown_recovered",
+   "fieldtype": "Check",
+   "label": "Recovered From Max Drawdown",
+   "read_only": 1
+  },
+  {
+   "fieldname": "calmar",
+   "fieldtype": "Float",
+   "label": "Calmar Ratio",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
    "fieldname": "risk_sb",
    "fieldtype": "Section Break",
    "label": "Risk"
@@ -240,6 +314,50 @@
    "fieldname": "breaches",
    "fieldtype": "Small Text",
    "label": "Limit Breaches",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ir_sb",
+   "fieldtype": "Section Break",
+   "label": "Profit-rate Sensitivity (sukuk and placements)"
+  },
+  {
+   "fieldname": "fi_value",
+   "fieldtype": "Currency",
+   "label": "Fixed-income Value",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fi_modified_duration",
+   "fieldtype": "Float",
+   "label": "Modified Duration (years)",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ir_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fi_dv01",
+   "fieldtype": "Currency",
+   "label": "DV01 (value change per 1bp fall)",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fi_convexity",
+   "fieldtype": "Float",
+   "label": "Convexity",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rate_shocks",
+   "fieldtype": "Table",
+   "label": "Parallel Rate Shocks",
+   "options": "Portfolio Rate Shock",
    "read_only": 1
   },
   {

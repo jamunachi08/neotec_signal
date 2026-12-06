@@ -122,6 +122,8 @@ class SignalCockpit {
 					<div>Altman Z'': <b>${this.num(h.altman_z)}</b> <span class="ns-pill ns-${this.esc(h.altman_zone)}">${this.esc(__(h.altman_zone || ""))}</span></div>
 					<div>Piotroski: <b>${h.piotroski_score == null ? "—" : h.piotroski_score + "/9"}</b></div>
 					<div>Beneish: <b>${this.num(h.beneish_score)}</b> ${h.beneish_flag ? `<span class="ns-pill ns-turbulent">${__("Review")}</span>` : ""}</div>
+					<div>${__("Distress models signalling")}: <b>${this.esc(h.distress_signals || "—")}</b></div>
+					${h.eva_amount != null ? `<div>EVA: <b class="${h.eva_amount < 0 ? "ns-up" : "ns-down"}">${this.money(h.eva_amount)}</b> <span class="ns-sub">ROIC ${this.pct(h.roic_value)} vs WACC ${this.pct(h.wacc_used)}</span></div>` : ""}
 				</div>
 			</div>
 			<div class="ns-narrative">${this.esc(this.t(h.narrative, h.narrative_ar))}</div>
@@ -182,6 +184,7 @@ class SignalCockpit {
 				<div><div class="ns-sub">${__("1-day VaR")}</div><div class="ns-kpi" style="font-size:24px">${this.money(s.var_amount)}</div></div>
 			</div>
 			<div class="ns-sub">${__("Volatility")} ${this.pct(s.volatility)} · Sharpe ${this.num(s.sharpe)} · ${__("Max drawdown")} ${this.pct(s.max_drawdown)} · ${__("Liquid in 7 days")} ${this.pct(s.liquid_7d_pct, 0)}</div>
+			<div class="ns-sub">${__("Money-weighted return")} ${this.pct(s.money_weighted_return)} · ${__("Current drawdown")} ${this.pct(s.current_drawdown)}${s.fi_modified_duration ? ` · ${__("Sukuk/placement duration")} ${this.num(s.fi_modified_duration)} ${__("yrs")} · DV01 ${this.money(s.fi_dv01)}` : ""}</div>
 			${breaches}
 			<div class="ns-narrative">${this.esc(this.t(s.narrative, s.narrative_ar))}</div>
 			<div class="ns-alloc"></div><div class="ns-value"></div>

@@ -194,7 +194,15 @@ def _snapshot(pf, as_of: date) -> str:
 		bench_1y = pm.cumulative_return(bench_rets)
 	dd = pm.max_drawdown(values)[0] if values else None
 
+	mwr = pm.xirr(_investor_flows(rows) + [(as_of, total_mv)]) if total_mv else None
+	dds = pm.drawdown_statistics(values, dates) if len(values) > 2 else {}
+	fi_stats = _rate_sensitivity(instruments, holdings, as_of)
+
 	breaches = pm.limit_breaches(w, flt(pf.max_single_weight) / 100, groups, flt(pf.max_sector_weight) / 100)
+	for h in holdings:
+		if h["days_to_maturity"] is not None and h["days_to_maturity"] < 0 and h["instrument_type"] in FIXED_TYPES:
+			breaches.append({"kind": "matured", "key": h["instrument"], "weight": h["weight"] / 100, "limit": 0,
+				"days": -h["days_to_maturity"]})
 	liquid_pct = liquid_7d / total_mv * 100 if total_mv else 0
 	if pf.min_liquid_pct and total_mv and liquid_pct < flt(pf.min_liquid_pct):
 		breaches.append({"kind": "liquidity", "key": "7-day liquid", "weight": liquid_pct / 100, "limit": flt(pf.min_liquid_pct) / 100})
@@ -222,7 +230,19 @@ def _snapshot(pf, as_of: date) -> str:
 		"weighted_profit_rate": float(fixed_income.weighted_average_rate(placements)) if placements else None,
 		"breaches": "\n".join(_breach_text(b) for b in breaches) or None,
 		"series_json": json.dumps({"dates": dates, "values": values}),
+		"money_weighted_return": mwr * 100 if mwr is not None else None,
+		"current_drawdown": dds.get("current_drawdown", 0) * 100 if dds else None,
+		"ulcer_index": dds.get("ulcer_index"),
+		"drawdown_days_to_trough": dds.get("days_to_trough"),
+		"drawdown_days_to_recover": dds.get("days_to_recover"),
+		"drawdown_recovered": 1 if dds.get("recovered") else 0,
+		"calmar": dds.get("calmar"),
+		"fi_value": fi_stats["value"], "fi_modified_duration": fi_stats["modified"],
+		"fi_dv01": fi_stats["dv01"], "fi_convexity": fi_stats["convexity"],
 	})
+	doc.set("rate_shocks", [{"shift_bp": r["shift_bp"], "value_change": r["value_change"],
+		"value_change_pct": r["value_change"] / fi_stats["value"] * 100 if fi_stats["value"] else 0}
+		for r in fi_stats["ladder"]])
 	doc.set("holdings", sorted(holdings, key=lambda h: -h["market_value"]))
 	doc.set("ladder", [{"bucket": b["label"], "principal": float(b["principal"]), "profit": float(b["profit"]),
 		"placements": b["count"]} for b in ladder if b["count"]])
@@ -230,10 +250,14 @@ def _snapshot(pf, as_of: date) -> str:
 	en = (f"Portfolio value {narrative.fmt_money(total_mv, cur)} against cost {narrative.fmt_money(total_cost, cur)}. "
 		+ (f"One-year time-weighted return {pm.cumulative_return(rets) * 100:.1f}%. " if rets else "")
 		+ (f"{conf * 100:.0f}% one-day VaR {narrative.fmt_money(doc.var_amount, cur)}. " if doc.var_amount else "")
+		+ (f"Money-weighted return since inception {mwr * 100:.1f}% a year. " if mwr is not None else "")
+		+ (f"Sukuk and placements: modified duration {fi_stats['modified']:.2f} years; a 1% rise in profit rates changes their value by {narrative.fmt_money(next((r['value_change'] for r in fi_stats['ladder'] if r['shift_bp'] == 100), 0), cur)}. " if fi_stats["modified"] else "")
 		+ (f"{len(breaches)} limit breach(es). " if breaches else "All limits respected."))
 	ar = (f"قيمة المحفظة {narrative.fmt_money(total_mv, cur)} مقابل تكلفة {narrative.fmt_money(total_cost, cur)}. "
 		+ (f"العائد الموزون زمنياً لسنة {pm.cumulative_return(rets) * 100:.1f}%. " if rets else "")
 		+ (f"القيمة المعرضة للخطر ليوم واحد {narrative.fmt_money(doc.var_amount, cur)}. " if doc.var_amount else "")
+		+ (f"العائد الموزون بالمبالغ منذ البداية {mwr * 100:.1f}% سنوياً. " if mwr is not None else "")
+		+ (f"المدة المعدلة للصكوك والودائع {fi_stats['modified']:.2f} سنة. " if fi_stats["modified"] else "")
 		+ (f"عدد تجاوزات الحدود: {len(breaches)}." if breaches else "جميع الحدود ملتزم بها."))
 	doc.narrative, doc.narrative_ar = en, ar
 	doc.flags.ignore_permissions = True
@@ -246,11 +270,48 @@ def _snapshot(pf, as_of: date) -> str:
 	return doc.name
 
 
+def _investor_flows(rows):
+	"""Dated cash flows from the investor's side for the money-weighted return."""
+	out = []
+	for r in rows:
+		f = _flow(r)
+		if f:
+			out.append((r["date"], -f))
+	return out
+
+
+def _rate_sensitivity(instruments, holdings, as_of):
+	"""Duration, DV01, convexity and parallel shocks for sukuk and placements."""
+	positions, tot_value, w_mod, w_conv, dv01 = [], 0.0, 0.0, 0.0, 0.0
+	for h in holdings:
+		inst = instruments[h["instrument"]]
+		if inst.instrument_type not in FIXED_TYPES or not (inst.start_date and inst.maturity_date and inst.profit_rate):
+			continue
+		flows = fixed_income.future_cash_flows(1, inst.profit_rate, inst.start_date, inst.maturity_date,
+			inst.payment_frequency or "At Maturity", as_of, inst.day_count or "ACT/360")
+		if not flows:
+			continue
+		m = fixed_income.FREQ.get(inst.payment_frequency or "At Maturity", 0)
+		y = flt(inst.profit_rate) / 100
+		rm = fixed_income.risk_measures(flows, y, m)
+		value = h["market_value"]
+		tot_value += value
+		w_mod += value * rm["modified"]
+		w_conv += value * rm["convexity"]
+		dv01 += value * rm["modified"] * 0.0001
+		positions.append({"name": h["instrument"], "flows": flows, "yield": y, "m": m, "value": value})
+	return {"value": tot_value, "modified": w_mod / tot_value if tot_value else None,
+		"convexity": w_conv / tot_value if tot_value else None, "dv01": dv01 if tot_value else None,
+		"ladder": fixed_income.shock_ladder(positions) if positions else []}
+
+
 def _breach_text(b):
 	if b["kind"] == "single":
 		return f"{b['key']}: {b['weight'] * 100:.1f}% exceeds single-instrument limit {b['limit'] * 100:.0f}%"
 	if b["kind"] == "group":
 		return f"Sector {b['key']}: {b['weight'] * 100:.1f}% exceeds sector limit {b['limit'] * 100:.0f}%"
+	if b["kind"] == "matured":
+		return f"{b['key']} matured {b['days']} day(s) ago but no Maturity transaction is recorded"
 	return f"Only {b['weight'] * 100:.1f}% liquid within 7 days (minimum {b['limit'] * 100:.0f}%)"
 
 
